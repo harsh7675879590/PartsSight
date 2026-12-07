@@ -4,6 +4,8 @@ Deterministic, CPU-fast CAD-to-Real part presence verification using CAD stencil
 
 ## Setup
 
+Requires Python 3.10+ (validated on Python 3.12.4) and 8-bit (`uint8`) images/stencil masks.
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -39,7 +41,8 @@ pytest
 * **`twinsight/calibrate.py`**: Estimates panel lightness and Lab color from the eroded CAD `Box` region.
 * **`twinsight/silhouette.py`**: Segments the painted assembly in Lab space and computes its convex hull.
 * **`twinsight/evidence.py`**: Dominant-component filtering (removes anti-aliased stencil slivers) and `ClassicalScorer` (`EvidenceScorer` interface).
-* **`twinsight/decide.py`**: Applies visibility gate (`NOT_VISIBLE`), silhouette edge gate (`UNCERTAIN`), and class-specific rules (`PRESENT` / `ABSENT`).
+* **`twinsight/decide.py`**: Applies visibility gate (`NOT_VISIBLE`), structural coverage rule, silhouette edge gate (`UNCERTAIN`), and hardware presence rules (`PRESENT` / `ABSENT`).
 * **`twinsight/render.py`**: Renders the 3-panel comparison figure and status summary.
+* **`twinsight/html_report.py`**: Generates self-contained interactive HTML inspection reports and the multi-case dashboard.
 
-See [implementation (1).md](implementation%20(1).md) for the full design document and Problem 2 architecture.
+See [implementation (1).md](implementation%20(1).md) for the full design document and [BUG_AUDIT_REPORT.md](BUG_AUDIT_REPORT.md) for the technical audit and regression verification summary.
