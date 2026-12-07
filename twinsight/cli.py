@@ -49,12 +49,21 @@ def _print_table(report) -> None:
     print("Summary:", report.summary)
 
 
-def _discover_dashboard_cases(data_root: Path) -> list[tuple[Path, str, str]]:
+def _discover_dashboard_cases(
+    data_root: Path,
+    cad_filename: str = "FG_00.png",
+    mask_filename: str = "Mask_00_00.bmp",
+    json_filename: str = "0000.json",
+) -> list[tuple[Path, str, str]]:
     """Discover (sample_dir, real_filename, human_label) tuples under data_root."""
     candidates: list[tuple[Path, str, str]] = []
     search_dirs = [data_root] + sorted(p for p in data_root.iterdir() if p.is_dir())
     for folder in search_dirs:
-        if not (folder / "Mask_00_00.bmp").exists() or not (folder / "0000.json").exists():
+        if not (
+            (folder / cad_filename).is_file()
+            and (folder / mask_filename).is_file()
+            and (folder / json_filename).is_file()
+        ):
             continue
         reals = sorted(
             f.name
@@ -79,9 +88,14 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.dashboard:
             data_root = Path(args.dashboard)
-            if not data_root.exists():
-                raise FileNotFoundError(f"Dashboard data root not found: {data_root}")
-            discovered = _discover_dashboard_cases(data_root)
+            if not data_root.is_dir():
+                raise FileNotFoundError(f"Dashboard data root directory not found: {data_root}")
+            discovered = _discover_dashboard_cases(
+                data_root,
+                cad_filename=args.cad,
+                mask_filename=args.mask,
+                json_filename=args.json,
+            )
             if not discovered:
                 raise FileNotFoundError(f"No valid sample directories found under: {data_root}")
             bundles: list[CaseBundle] = []
@@ -115,11 +129,13 @@ def main(argv: list[str] | None = None) -> int:
         _print_table(report)
 
         out_png = Path(args.out)
+        if not out_png.suffix:
+            out_png = out_png.with_suffix(".png")
         out_png.parent.mkdir(parents=True, exist_ok=True)
         render_report(sample, report, evidences, out_png, scale=cfg.scale)
 
         out_json = out_png.with_suffix(".json")
-        out_json.write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
+        out_json.write_text(json.dumps(report.to_dict(), indent=2, allow_nan=False), encoding="utf-8")
         print(f"Saved: {out_png}")
         print(f"Saved: {out_json}")
 

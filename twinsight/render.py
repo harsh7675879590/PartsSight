@@ -1,6 +1,7 @@
 """3-panel diagnostic visualization renderer for TwinSight."""
 
 from pathlib import Path
+import textwrap
 
 import cv2
 import matplotlib
@@ -55,9 +56,10 @@ def _draw_pill_badge(
         cv2.line(img, target_xy, (cx, cy), (15, 23, 42), 3, cv2.LINE_AA)
         cv2.line(img, target_xy, (cx, cy), color, 1, cv2.LINE_AA)
 
-    overlay = img.copy()
-    cv2.rectangle(overlay, (x0, y0), (x1, y1), (15, 23, 42), -1)
-    cv2.addWeighted(overlay, 0.84, img, 0.16, 0, img)
+    roi = img[y0:y1, x0:x1]
+    if roi.size > 0:
+        bg_fill = np.full_like(roi, (15, 23, 42))
+        cv2.addWeighted(bg_fill, 0.84, roi, 0.16, 0, dst=roi)
     cv2.rectangle(img, (x0, y0), (x1, y1), color, 2, cv2.LINE_AA)
     cv2.putText(
         img,
@@ -179,9 +181,16 @@ def render_report(
     absent_details: list[str] = []
     uncertain_details: list[str] = []
 
+    target_hw = cad_s.shape[:2]
     for res, ev in zip(report.parts, evidences):
         is_box = res.kind == "structural"
         m = ev.clean_mask_scaled
+        if m.shape[:2] != target_hw:
+            m = cv2.resize(
+                m.astype(np.uint8),
+                (target_hw[1], target_hw[0]),
+                interpolation=cv2.INTER_NEAREST,
+            ) > 0
         if res.status == Status.PRESENT.value:
             if not is_box:
                 cad_layers.append((m, green, ""))
@@ -240,8 +249,14 @@ def render_report(
         fontsize=9.5,
     )
 
-    absent_line = "ABSENT: " + ("  |  ".join(absent_details) if absent_details else "None — all visible hardware verified")
-    uncertain_line = "UNCERTAIN (edge): " + ("  |  ".join(uncertain_details) if uncertain_details else "None")
+    absent_line = textwrap.fill(
+        "ABSENT: " + ("  |  ".join(absent_details) if absent_details else "None — all visible hardware verified"),
+        width=145,
+    )
+    uncertain_line = textwrap.fill(
+        "UNCERTAIN (edge): " + ("  |  ".join(uncertain_details) if uncertain_details else "None"),
+        width=145,
+    )
     fig.text(
         0.5,
         0.025,

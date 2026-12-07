@@ -789,7 +789,7 @@ function renderViewports() {
   const makeStage = (title, imgSrc, extraRight = "") => {
     const card = document.createElement("div");
     card.className = "stage-card";
-    card.innerHTML = `<div class="stage-head"><span>${title}</span><span>${extraRight}</span></div>`;
+    card.innerHTML = `<div class="stage-head"><span>${esc(title)}</span><span>${esc(extraRight)}</span></div>`;
     const wrap = document.createElement("div");
     wrap.className = "stage-wrap";
     wrap.style.aspectRatio = `${c.width} / ${c.height}`;
@@ -842,6 +842,7 @@ function renderViewports() {
     wrap.appendChild(divider);
 
     wrap.appendChild(buildOverlaySvg(c));
+    wrap.addEventListener("click", () => { state.selectedId = null; renderAll(); });
     card.appendChild(wrap);
     grid.appendChild(card);
   }
@@ -874,16 +875,19 @@ function renderInspector() {
   const th = c.thresholds;
 
   const gauge = (label, val, thresh, maxVal, unit = "", digits = 1) => {
-    const pct = Math.max(0, Math.min(100, (val / maxVal) * 100));
+    const valid = val !== null && val !== undefined && Number.isFinite(Number(val));
+    const numVal = valid ? Number(val) : 0;
+    const pct = valid ? Math.max(0, Math.min(100, (numVal / maxVal) * 100)) : 0;
     const tPct = Math.max(0, Math.min(100, (thresh / maxVal) * 100));
-    const ok = val >= thresh;
-    const col = ok ? "var(--present)" : "var(--absent)";
+    const ok = valid && numVal >= thresh;
+    const col = !valid ? "var(--uncertain)" : (ok ? "var(--present)" : "var(--absent)");
     const fmt = (n) => Number(n).toFixed(digits);
+    const valStr = valid ? `${fmt(numVal)}${unit}` : "N/A";
     return `
       <div class="gauge">
         <div class="gauge-top">
           <span>${label}</span>
-          <span class="mono" style="color:${col}">${fmt(val)}${unit} / ${fmt(thresh)}${unit}</span>
+          <span class="mono" style="color:${col}">${valStr} / ${fmt(thresh)}${unit}</span>
         </div>
         <div class="gauge-bar">
           <div class="gauge-fill" style="width:${pct}%;background:${col}"></div>
@@ -900,10 +904,10 @@ function renderInspector() {
   document.getElementById("clearSelBtn").style.display = state.selectedId !== null ? "inline-block" : "none";
   document.getElementById("inspSub").innerHTML = `Kind: <b>${esc(part.kind)}</b> &middot; Reason: <span class="mono">${esc(part.reason)}</span>`;
   document.getElementById("inspGauges").innerHTML = `
-    ${gauge("Highlight", sc.highlight ?? 0, th.highlight_threshold, 80, "", 1)}
-    ${gauge("Texture", sc.texture ?? 0, th.texture_threshold, 80, "", 1)}
-    ${gauge("Coverage", sc.coverage ?? 0, th.edge_threshold, 1.0, "", 2)}
-    ${gauge("Full-res Area", sc.area_fullres ?? 0, th.min_area_fullres, 35000, "px", 0)}
+    ${gauge("Highlight", sc.highlight, th.highlight_threshold, 80, "", 1)}
+    ${gauge("Texture", sc.texture, th.texture_threshold, 80, "", 1)}
+    ${gauge("Coverage", sc.coverage, th.edge_threshold, 1.0, "", 2)}
+    ${gauge("Full-res Area", sc.area_fullres, th.min_area_fullres, 35000, "px", 0)}
   `;
 }
 
@@ -950,13 +954,14 @@ function renderTable() {
     const tr = document.createElement("tr");
     tr.className = "part-row" + (state.selectedId === p.id ? " selected" : "");
     const sc = p.scores || {};
+    const fmtCell = (v, d) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? "N/A" : Number(v).toFixed(d);
     tr.innerHTML = `
       <td class="mono">#${p.id}</td>
       <td>${esc(p.name)}</td>
       <td><span class="status-badge st-${esc(p.status)}">${esc(p.status)}</span></td>
-      <td class="mono">${(sc.highlight ?? 0).toFixed(1)}</td>
-      <td class="mono">${(sc.texture ?? 0).toFixed(1)}</td>
-      <td class="mono">${(sc.coverage ?? 0).toFixed(2)}</td>
+      <td class="mono">${fmtCell(sc.highlight, 1)}</td>
+      <td class="mono">${fmtCell(sc.texture, 1)}</td>
+      <td class="mono">${fmtCell(sc.coverage, 2)}</td>
     `;
     tr.addEventListener("mouseenter", () => { state.hoveredId = p.id; updateOverlayHighlight(); renderInspector(); });
     tr.addEventListener("mouseleave", () => { state.hoveredId = null; updateOverlayHighlight(); renderInspector(); });
@@ -994,6 +999,10 @@ function renderOverlaysOnly() {
 }
 
 function renderAll() {
+  if (!CASES.length) {
+    document.getElementById("metaSubtitle").textContent = "No inspection cases loaded";
+    return;
+  }
   const c = activeCase();
   document.getElementById("metaSubtitle").textContent = `${c.label}  ·  Panel L*: ${c.report.panel_lightness}`;
   renderCaseTabs();
@@ -1069,6 +1078,8 @@ def write_html_viewer(
     title: str = "TwinSight Inspection Viewer",
 ) -> Path:
     """Write a self-contained interactive HTML report or multi-case dashboard."""
+    if not bundles:
+        raise ValueError("Cannot write HTML viewer with zero case bundles")
     payload = [
         {
             "key": b.key,
@@ -1083,7 +1094,7 @@ def write_html_viewer(
         }
         for b in bundles
     ]
-    serialized = json.dumps(payload).replace("</", "<\\/")
+    serialized = json.dumps(payload, allow_nan=False).replace("</", "<\\/")
     html_text = (
         _HTML_TEMPLATE
         .replace("__TITLE__", html.escape(title))

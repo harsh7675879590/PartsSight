@@ -1,5 +1,7 @@
 """Decision engine mapping per-part evidence to TwinSight statuses."""
 
+import math
+
 import cv2
 
 from twinsight.calibrate import calibrate_panel
@@ -10,14 +12,18 @@ from twinsight.models import PartResult, SampleData, Status, VerificationReport
 from twinsight.silhouette import segment_object_hull
 
 
+def _safe_round(val: float, digits: int) -> float | None:
+    return round(val, digits) if math.isfinite(val) else None
+
+
 def decide_part(ev: PartEvidence, config: TwinSightConfig) -> PartResult:
-    """Apply visibility gate, edge gate, and class-specific rules to one part."""
+    """Apply visibility gate, validity checks, class rules, and edge gate to one part."""
     part = ev.part
-    scores: dict[str, float | int] = {
-        "area_fullres": ev.clean_fullres_area,
-        "coverage": round(ev.coverage, 3),
-        "highlight": round(ev.highlight, 2),
-        "texture": round(ev.texture, 2),
+    scores: dict[str, float | int | None] = {
+        "area_fullres": int(ev.clean_fullres_area),
+        "coverage": _safe_round(ev.coverage, 3),
+        "highlight": _safe_round(ev.highlight, 2),
+        "texture": _safe_round(ev.texture, 2),
     }
 
     if ev.clean_fullres_area < config.min_area_fullres:
@@ -30,14 +36,14 @@ def decide_part(ev: PartEvidence, config: TwinSightConfig) -> PartResult:
             reason=f"area {ev.clean_fullres_area} < {config.min_area_fullres}",
         )
 
-    if ev.coverage < config.edge_threshold:
+    if not (math.isfinite(ev.coverage) and math.isfinite(ev.highlight) and math.isfinite(ev.texture)):
         return PartResult(
             id=part.id,
             name=part.name,
             kind=part.kind,
             status=Status.UNCERTAIN.value,
             scores=scores,
-            reason=f"silhouette coverage {ev.coverage:.2f} < {config.edge_threshold:.2f} (edge/outside)",
+            reason="invalid or non-finite evidence values",
         )
 
     if part.kind == "structural":
@@ -57,6 +63,16 @@ def decide_part(ev: PartEvidence, config: TwinSightConfig) -> PartResult:
             status=Status.ABSENT.value,
             scores=scores,
             reason=f"coverage {ev.coverage:.2f} < {config.coverage_threshold:.2f}",
+        )
+
+    if ev.coverage < config.edge_threshold:
+        return PartResult(
+            id=part.id,
+            name=part.name,
+            kind=part.kind,
+            status=Status.UNCERTAIN.value,
+            scores=scores,
+            reason=f"silhouette coverage {ev.coverage:.2f} < {config.edge_threshold:.2f} (edge/outside)",
         )
 
     # Hardware parts require both specular highlight and edge texture.
@@ -96,6 +112,8 @@ def evaluate_sample(
     scorer: EvidenceScorer | None = None,
 ) -> tuple[VerificationReport, list[PartEvidence]]:
     """Run the full Problem 1 verification pipeline on a loaded sample."""
+    config.validate()
+
     real_s = downscale_image(sample.real_bgr, config.scale, is_mask=False)
     mask_s = downscale_image(sample.mask, config.scale, is_mask=True)
     real_lab_s = cv2.cvtColor(real_s, cv2.COLOR_BGR2LAB)

@@ -1,5 +1,6 @@
 """Per-part region filtering and photometric/texture evidence extraction."""
 
+import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
@@ -94,6 +95,9 @@ class ClassicalScorer(EvidenceScorer):
         calibration: PanelCalibration,
         parts: list[PartSpec],
     ) -> list[PartEvidence]:
+        if not math.isfinite(self.config.scale) or self.config.scale <= 0.0:
+            raise ValueError(f"Invalid scale {self.config.scale!r} in ClassicalScorer")
+
         l_ch = real_lab_scaled[:, :, 0].astype(np.float32)
         gray = cv2.cvtColor(real_bgr_scaled, cv2.COLOR_BGR2GRAY).astype(np.float32)
         gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
@@ -104,9 +108,24 @@ class ClassicalScorer(EvidenceScorer):
         inv_scale_sq = 1.0 / (self.config.scale * self.config.scale)
         k = max(1, self.config.part_erode_kernel)
         erode_kernel = np.ones((k, k), np.uint8)
+        panel_l_ok = math.isfinite(calibration.panel_lightness)
 
         results: list[PartEvidence] = []
         for part in parts:
+            if not (1 <= part.id <= 255):
+                results.append(
+                    PartEvidence(
+                        part=part,
+                        fullres_raw_area=0,
+                        clean_fullres_area=0,
+                        coverage=0.0,
+                        highlight=float("nan"),
+                        texture=float("nan"),
+                        clean_mask_scaled=np.zeros(mask_scaled.shape[:2], dtype=bool),
+                    )
+                )
+                continue
+
             raw_full = int(full_counts[part.id]) if part.id < len(full_counts) else 0
             if raw_full == 0:
                 results.append(
@@ -158,8 +177,18 @@ class ClassicalScorer(EvidenceScorer):
             l_vals = l_ch[y0:y1, x0:x1][eroded_crop]
             g_vals = grad_mag[y0:y1, x0:x1][eroded_crop]
 
-            highlight = float(np.percentile(l_vals, 90) - calibration.panel_lightness)
-            texture = float(g_vals.mean())
+            l_finite = l_vals[np.isfinite(l_vals)]
+            g_finite = g_vals[np.isfinite(g_vals)]
+
+            if not panel_l_ok or l_finite.size == 0:
+                highlight = float("nan")
+            else:
+                highlight = float(np.percentile(l_finite, 90) - calibration.panel_lightness)
+
+            if g_finite.size == 0:
+                texture = float("nan")
+            else:
+                texture = float(g_finite.mean())
 
             results.append(
                 PartEvidence(

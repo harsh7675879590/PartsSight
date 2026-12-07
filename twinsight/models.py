@@ -58,7 +58,7 @@ class PartResult:
     name: str
     kind: str
     status: str
-    scores: dict[str, float | int] = field(default_factory=dict)
+    scores: dict[str, float | int | None] = field(default_factory=dict)
     reason: str = ""
 
     def to_dict(self) -> dict[str, Any]:

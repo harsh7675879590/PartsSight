@@ -14,9 +14,16 @@ def segment_object_hull(
     config: TwinSightConfig,
 ) -> np.ndarray:
     """Segment the main painted object via panel Lab proximity and return its convex hull mask."""
+    if real_lab.size == 0 or mask_scaled.size == 0:
+        return np.zeros(mask_scaled.shape[:2], dtype=bool)
+    if not calibration.calibration_part_ids:
+        return np.zeros(mask_scaled.shape[:2], dtype=bool)
+    if not np.isfinite(calibration.panel_lab).all():
+        return np.zeros(mask_scaled.shape[:2], dtype=bool)
+
     diff = real_lab.astype(np.float32) - calibration.panel_lab.reshape(1, 1, 3)
     dist = np.linalg.norm(diff, axis=2)
-    fg_candidates = (dist < config.silhouette_lab_dist).astype(np.uint8)
+    fg_candidates = (np.isfinite(dist) & (dist < config.silhouette_lab_dist)).astype(np.uint8)
 
     num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(fg_candidates)
     if num_labels <= 1:
@@ -30,8 +37,10 @@ def segment_object_hull(
         overlaps[0] = 0
         if overlaps.max() > 0:
             best_label = int(np.argmax(overlaps))
-
-    if best_label == 0:
+        else:
+            # Foreground candidates did not overlap the expected CAD box region at all.
+            return np.zeros(mask_scaled.shape[:2], dtype=bool)
+    else:
         best_label = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
 
     obj_mask = (labels == best_label).astype(np.uint8)
