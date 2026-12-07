@@ -1,0 +1,42 @@
+# TwinSight: CAD-to-Real Part Verification
+
+Deterministic, CPU-fast CAD-to-Real part presence verification using CAD stencil masks and photometric/texture evidence.
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+## How to Run
+
+```bash
+# Case 1
+python part_presence.py --dir data --real BG_00.png --out results/case1_BG_00.png
+python part_presence.py --dir data --real BG_00_TestImage.png --out results/case1_TestImage1.png
+python part_presence.py --dir data --real BG_00_TestImage2.png --out results/case1_TestImage2.png
+python part_presence.py --dir data --real BG_00_TestImage3.png --out results/case1_TestImage3.png
+
+# Case 2 (different object and JSON part names)
+python part_presence.py --dir data/TestCase2 --real BG_00.png --out results/case2_BG_00.png
+```
+
+Each run prints a per-part status table and writes both `<out>.png` (3-panel diagnostic overlay) and `<out>.json` (structured scores, statuses, and reasons).
+
+## Tests
+
+```bash
+pytest
+```
+
+## Architecture & Configuration
+
+* **`config.yaml`**: Externalized thresholds (`scale`, `min_area_fullres`, `highlight_threshold`, `texture_threshold`, `coverage_threshold`, `edge_threshold`).
+* **`twinsight/io.py`**: Loads real photo, CAD render, red-channel BMP stencil mask, and normalized part registry.
+* **`twinsight/calibrate.py`**: Estimates panel lightness and Lab color from the eroded CAD `Box` region.
+* **`twinsight/silhouette.py`**: Segments the painted assembly in Lab space and computes its convex hull.
+* **`twinsight/evidence.py`**: Dominant-component filtering (removes anti-aliased stencil slivers) and `ClassicalScorer` (`EvidenceScorer` interface).
+* **`twinsight/decide.py`**: Applies visibility gate (`NOT_VISIBLE`), silhouette edge gate (`UNCERTAIN`), and class-specific rules (`PRESENT` / `ABSENT`).
+* **`twinsight/render.py`**: Renders the 3-panel comparison figure and status summary.
+
+See [implementation (1).md](implementation%20(1).md) for the full design document and Problem 2 architecture.

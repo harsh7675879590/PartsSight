@@ -1,0 +1,23 @@
+# TwinSight Problem 1 configuration
+scale: 0.5
+min_area_fullres: 2500
+highlight_threshold: 22.0
+texture_threshold: 12.0
+coverage_threshold: 0.60
+edge_threshold: 0.60
+
+# Region & calibration parameters
+panel_erode_kernel: 7
+part_erode_kernel: 3
+min_eroded_pixels: 30
+dominant_min_ratio: 0.25
+dominant_min_pixels: 20
+silhouette_lab_dist: 22.0
+
+# Part classification keywords (case-insensitive substring match)
+structural_keywords:
+  - box
+  - cover
+  - plate
+panel_keywords:
+  - box
