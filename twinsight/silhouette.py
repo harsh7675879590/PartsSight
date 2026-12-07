@@ -24,18 +24,12 @@ def segment_object_hull(
 
     box_seed = np.isin(mask_scaled, calibration.calibration_part_ids)
     best_label = 0
-    best_score = -1
 
-    for lbl in range(1, num_labels):
-        overlap = int(((labels == lbl) & box_seed).sum()) if box_seed.any() else 0
-        score = overlap if overlap > 0 else int(stats[lbl, cv2.CC_STAT_AREA])
-        if overlap > 0 and best_score > 0 and box_seed.any():
-            if overlap > best_score:
-                best_score = overlap
-                best_label = lbl
-        elif best_label == 0 or (overlap > 0 and score > best_score):
-            best_score = score
-            best_label = lbl
+    if box_seed.any():
+        overlaps = np.bincount(labels[box_seed].ravel(), minlength=num_labels)
+        overlaps[0] = 0
+        if overlaps.max() > 0:
+            best_label = int(np.argmax(overlaps))
 
     if best_label == 0:
         best_label = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))

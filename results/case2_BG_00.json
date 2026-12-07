@@ -1,0 +1,429 @@
+{
+  "image": "BG_00.png",
+  "sample_dir": "data\\TestCase2",
+  "panel_lightness": 112.0,
+  "summary": {
+    "PRESENT": 5,
+    "ABSENT": 2,
+    "UNCERTAIN": 1,
+    "NOT_VISIBLE": 24
+  },
+  "parts": [
+    {
+      "id": 1,
+      "name": "Side cover 2",
+      "kind": "structural",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 2,
+      "name": "Side cover-1",
+      "kind": "structural",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 543888,
+        "coverage": 1.0,
+        "highlight": 7.0,
+        "texture": 6.52
+      },
+      "reason": "coverage 1.00 >= 0.60"
+    },
+    {
+      "id": 3,
+      "name": "Large_washer-2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 4,
+      "name": "Large_washer-3",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 20,
+        "coverage": 0.0,
+        "highlight": -44.8,
+        "texture": 16.81
+      },
+      "reason": "area 20 < 2500"
+    },
+    {
+      "id": 5,
+      "name": "Large_washer-4",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 8,
+        "coverage": 0.0,
+        "highlight": 81.0,
+        "texture": 3.82
+      },
+      "reason": "area 8 < 2500"
+    },
+    {
+      "id": 6,
+      "name": "Large_washer-5",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 7,
+      "name": "Large_washer-1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 8,
+        "coverage": 0.0,
+        "highlight": 40.1,
+        "texture": 97.67
+      },
+      "reason": "area 8 < 2500"
+    },
+    {
+      "id": 8,
+      "name": "Small_Washer_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 40,
+        "coverage": 1.0,
+        "highlight": -13.2,
+        "texture": 94.0
+      },
+      "reason": "area 40 < 2500"
+    },
+    {
+      "id": 9,
+      "name": "Small_Washer_1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 68,
+        "coverage": 1.0,
+        "highlight": 18.4,
+        "texture": 18.11
+      },
+      "reason": "area 68 < 2500"
+    },
+    {
+      "id": 10,
+      "name": "Nuts_M10_5",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 11,
+      "name": "Nuts_M10_4",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 4,
+        "coverage": 0.0,
+        "highlight": 28.0,
+        "texture": 58.26
+      },
+      "reason": "area 4 < 2500"
+    },
+    {
+      "id": 12,
+      "name": "Nuts_M10_3",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 13,
+      "name": "Nuts_M10_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 14,
+      "name": "Nuts_M10_1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 36,
+        "coverage": 0.0,
+        "highlight": 94.6,
+        "texture": 20.97
+      },
+      "reason": "area 36 < 2500"
+    },
+    {
+      "id": 15,
+      "name": "Bolts_M10_5",
+      "kind": "hardware",
+      "status": "UNCERTAIN",
+      "scores": {
+        "area_fullres": 4100,
+        "coverage": 0.0,
+        "highlight": 106.0,
+        "texture": 60.11
+      },
+      "reason": "silhouette coverage 0.00 < 0.60 (edge/outside)"
+    },
+    {
+      "id": 16,
+      "name": "Bolts_M10_4",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 36,
+        "coverage": 1.0,
+        "highlight": 9.0,
+        "texture": 2.12
+      },
+      "reason": "area 36 < 2500"
+    },
+    {
+      "id": 17,
+      "name": "Bolts_M10_3",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 52,
+        "coverage": 1.0,
+        "highlight": -23.0,
+        "texture": 181.95
+      },
+      "reason": "area 52 < 2500"
+    },
+    {
+      "id": 18,
+      "name": "Bolts_M10_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 19,
+      "name": "Bolts_M10_1",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 4708,
+        "coverage": 0.933,
+        "highlight": 107.0,
+        "texture": 60.68
+      },
+      "reason": "highlight 107.0 >= 22.0 and texture 60.7 >= 12.0"
+    },
+    {
+      "id": 20,
+      "name": "Nuts_M8_6",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 21,
+      "name": "Nuts_M8_5",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 20,
+        "coverage": 1.0,
+        "highlight": 9.8,
+        "texture": 24.44
+      },
+      "reason": "area 20 < 2500"
+    },
+    {
+      "id": 22,
+      "name": "Nuts_M8_4",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 16,
+        "coverage": 1.0,
+        "highlight": 79.0,
+        "texture": 17.02
+      },
+      "reason": "area 16 < 2500"
+    },
+    {
+      "id": 23,
+      "name": "Nuts_M8_3",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 80,
+        "coverage": 1.0,
+        "highlight": 9.0,
+        "texture": 2.81
+      },
+      "reason": "area 80 < 2500"
+    },
+    {
+      "id": 24,
+      "name": "Nuts_M8_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 52,
+        "coverage": 1.0,
+        "highlight": -20.2,
+        "texture": 208.62
+      },
+      "reason": "area 52 < 2500"
+    },
+    {
+      "id": 25,
+      "name": "Nuts_M8_1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 12,
+        "coverage": 1.0,
+        "highlight": 0.8,
+        "texture": 51.27
+      },
+      "reason": "area 12 < 2500"
+    },
+    {
+      "id": 26,
+      "name": "Bolts_M8_6",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 27,
+      "name": "Bolts_M8_5",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 28,
+      "name": "Bolts_M8_4",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 11892,
+        "coverage": 1.0,
+        "highlight": 71.0,
+        "texture": 65.53
+      },
+      "reason": "highlight 71.0 >= 22.0 and texture 65.5 >= 12.0"
+    },
+    {
+      "id": 29,
+      "name": "Bolts_M8_3",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 11576,
+        "coverage": 1.0,
+        "highlight": 56.0,
+        "texture": 53.89
+      },
+      "reason": "highlight 56.0 >= 22.0 and texture 53.9 >= 12.0"
+    },
+    {
+      "id": 30,
+      "name": "Bolts_M8_2",
+      "kind": "hardware",
+      "status": "ABSENT",
+      "scores": {
+        "area_fullres": 12132,
+        "coverage": 1.0,
+        "highlight": 16.0,
+        "texture": 22.61
+      },
+      "reason": "highlight 16.0 < 22.0"
+    },
+    {
+      "id": 31,
+      "name": "Bolts_M8_1",
+      "kind": "hardware",
+      "status": "ABSENT",
+      "scores": {
+        "area_fullres": 12332,
+        "coverage": 1.0,
+        "highlight": 9.0,
+        "texture": 26.63
+      },
+      "reason": "highlight 9.0 < 22.0"
+    },
+    {
+      "id": 32,
+      "name": "Box",
+      "kind": "structural",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 1683416,
+        "coverage": 0.98,
+        "highlight": 11.0,
+        "texture": 9.17
+      },
+      "reason": "coverage 0.98 >= 0.60"
+    }
+  ]
+}

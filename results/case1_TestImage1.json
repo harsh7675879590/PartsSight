@@ -1,0 +1,429 @@
+{
+  "image": "BG_00_TestImage.png",
+  "sample_dir": "data",
+  "panel_lightness": 98.0,
+  "summary": {
+    "PRESENT": 11,
+    "ABSENT": 2,
+    "UNCERTAIN": 1,
+    "NOT_VISIBLE": 18
+  },
+  "parts": [
+    {
+      "id": 1,
+      "name": "side_cover",
+      "kind": "structural",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 596,
+        "coverage": 1.0,
+        "highlight": 134.0,
+        "texture": 263.86
+      },
+      "reason": "area 596 < 2500"
+    },
+    {
+      "id": 2,
+      "name": "box",
+      "kind": "structural",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 2672132,
+        "coverage": 0.985,
+        "highlight": 11.0,
+        "texture": 9.92
+      },
+      "reason": "coverage 0.98 >= 0.60"
+    },
+    {
+      "id": 3,
+      "name": "slanted_plate",
+      "kind": "structural",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 24,
+        "coverage": 1.0,
+        "highlight": 16.0,
+        "texture": 22.07
+      },
+      "reason": "area 24 < 2500"
+    },
+    {
+      "id": 4,
+      "name": "small_washer_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 36,
+        "coverage": 1.0,
+        "highlight": 16.0,
+        "texture": 23.63
+      },
+      "reason": "area 36 < 2500"
+    },
+    {
+      "id": 5,
+      "name": "small_washer_1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 20,
+        "coverage": 1.0,
+        "highlight": 40.0,
+        "texture": 89.75
+      },
+      "reason": "area 20 < 2500"
+    },
+    {
+      "id": 6,
+      "name": "large_washer_5",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 13928,
+        "coverage": 1.0,
+        "highlight": 30.0,
+        "texture": 30.67
+      },
+      "reason": "highlight 30.0 >= 22.0 and texture 30.7 >= 12.0"
+    },
+    {
+      "id": 7,
+      "name": "large_washer_4",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 25268,
+        "coverage": 1.0,
+        "highlight": 27.0,
+        "texture": 37.28
+      },
+      "reason": "highlight 27.0 >= 22.0 and texture 37.3 >= 12.0"
+    },
+    {
+      "id": 8,
+      "name": "large_washer_3",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 12524,
+        "coverage": 1.0,
+        "highlight": 35.0,
+        "texture": 34.21
+      },
+      "reason": "highlight 35.0 >= 22.0 and texture 34.2 >= 12.0"
+    },
+    {
+      "id": 9,
+      "name": "large_washer_2",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 17088,
+        "coverage": 1.0,
+        "highlight": 45.0,
+        "texture": 43.83
+      },
+      "reason": "highlight 45.0 >= 22.0 and texture 43.8 >= 12.0"
+    },
+    {
+      "id": 10,
+      "name": "large_washer_1",
+      "kind": "hardware",
+      "status": "ABSENT",
+      "scores": {
+        "area_fullres": 23416,
+        "coverage": 1.0,
+        "highlight": -4.0,
+        "texture": 0.2
+      },
+      "reason": "highlight -4.0 < 22.0; texture 0.2 < 12.0"
+    },
+    {
+      "id": 11,
+      "name": "M10_nuts_5",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 36,
+        "coverage": 1.0,
+        "highlight": 30.0,
+        "texture": 19.44
+      },
+      "reason": "area 36 < 2500"
+    },
+    {
+      "id": 12,
+      "name": "M10_nuts_4",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 20,
+        "coverage": 1.0,
+        "highlight": 60.0,
+        "texture": 33.21
+      },
+      "reason": "area 20 < 2500"
+    },
+    {
+      "id": 13,
+      "name": "M10_nuts_3",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 12,
+        "coverage": 0.0,
+        "highlight": 72.0,
+        "texture": 61.38
+      },
+      "reason": "area 12 < 2500"
+    },
+    {
+      "id": 14,
+      "name": "M10_nuts_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 4,
+        "coverage": 1.0,
+        "highlight": 29.0,
+        "texture": 287.78
+      },
+      "reason": "area 4 < 2500"
+    },
+    {
+      "id": 15,
+      "name": "M10_nuts_1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 4,
+        "coverage": 1.0,
+        "highlight": 21.0,
+        "texture": 0.0
+      },
+      "reason": "area 4 < 2500"
+    },
+    {
+      "id": 16,
+      "name": "M8_nuts_3",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 6480,
+        "coverage": 1.0,
+        "highlight": 41.0,
+        "texture": 21.86
+      },
+      "reason": "highlight 41.0 >= 22.0 and texture 21.9 >= 12.0"
+    },
+    {
+      "id": 17,
+      "name": "M8_nuts_6",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 16,
+        "coverage": 1.0,
+        "highlight": -4.0,
+        "texture": 0.0
+      },
+      "reason": "area 16 < 2500"
+    },
+    {
+      "id": 18,
+      "name": "M8_nuts_5",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 4,
+        "coverage": 1.0,
+        "highlight": -4.0,
+        "texture": 0.0
+      },
+      "reason": "area 4 < 2500"
+    },
+    {
+      "id": 19,
+      "name": "M8_nuts_4",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 8,
+        "coverage": 1.0,
+        "highlight": -9.0,
+        "texture": 20.0
+      },
+      "reason": "area 8 < 2500"
+    },
+    {
+      "id": 20,
+      "name": "M8_nuts_1",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 48,
+        "coverage": 1.0,
+        "highlight": -4.0,
+        "texture": 0.0
+      },
+      "reason": "area 48 < 2500"
+    },
+    {
+      "id": 21,
+      "name": "M8_nuts_2",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 8,
+        "coverage": 1.0,
+        "highlight": 44.2,
+        "texture": 259.91
+      },
+      "reason": "area 8 < 2500"
+    },
+    {
+      "id": 22,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 20252,
+        "coverage": 1.0,
+        "highlight": 35.0,
+        "texture": 53.45
+      },
+      "reason": "highlight 35.0 >= 22.0 and texture 53.4 >= 12.0"
+    },
+    {
+      "id": 23,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 24808,
+        "coverage": 1.0,
+        "highlight": 49.0,
+        "texture": 60.24
+      },
+      "reason": "highlight 49.0 >= 22.0 and texture 60.2 >= 12.0"
+    },
+    {
+      "id": 24,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+      "kind": "hardware",
+      "status": "ABSENT",
+      "scores": {
+        "area_fullres": 30684,
+        "coverage": 1.0,
+        "highlight": -4.0,
+        "texture": 0.31
+      },
+      "reason": "highlight -4.0 < 22.0; texture 0.3 < 12.0"
+    },
+    {
+      "id": 25,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 31500,
+        "coverage": 1.0,
+        "highlight": 28.0,
+        "texture": 49.51
+      },
+      "reason": "highlight 28.0 >= 22.0 and texture 49.5 >= 12.0"
+    },
+    {
+      "id": 26,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 20100,
+        "coverage": 1.0,
+        "highlight": 41.0,
+        "texture": 47.05
+      },
+      "reason": "highlight 41.0 >= 22.0 and texture 47.1 >= 12.0"
+    },
+    {
+      "id": 27,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+      "kind": "hardware",
+      "status": "UNCERTAIN",
+      "scores": {
+        "area_fullres": 3100,
+        "coverage": 0.205,
+        "highlight": 119.0,
+        "texture": 117.71
+      },
+      "reason": "silhouette coverage 0.21 < 0.60 (edge/outside)"
+    },
+    {
+      "id": 28,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 8,
+        "coverage": 1.0,
+        "highlight": 20.0,
+        "texture": 43.59
+      },
+      "reason": "area 8 < 2500"
+    },
+    {
+      "id": 29,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 30,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 31,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+      "kind": "hardware",
+      "status": "NOT_VISIBLE",
+      "scores": {
+        "area_fullres": 0,
+        "coverage": 0.0,
+        "highlight": 0.0,
+        "texture": 0.0
+      },
+      "reason": "area 0 < 2500"
+    },
+    {
+      "id": 32,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+      "kind": "hardware",
+      "status": "PRESENT",
+      "scores": {
+        "area_fullres": 5564,
+        "coverage": 1.0,
+        "highlight": 64.0,
+        "texture": 69.96
+      },
+      "reason": "highlight 64.0 >= 22.0 and texture 70.0 >= 12.0"
+    }
+  ]
+}
