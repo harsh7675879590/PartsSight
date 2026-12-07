@@ -307,10 +307,19 @@
     height: 6px;
     background: #1e293b;
     border-radius: 999px;
-    overflow: hidden;
+    overflow: visible;
     position: relative;
   }
   .gauge-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+  .gauge-thresh {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    background: #f8fafc;
+    opacity: 0.75;
+    border-radius: 1px;
+  }
 
   .table-controls {
     padding: 10px 14px;
@@ -431,7 +440,17 @@
     <aside class="panel">
       <div class="kpi-row" id="kpiRow"></div>
 
-      <div class="inspector" id="inspector"></div>
+      <div class="inspector" id="inspector">
+        <div class="inspector-head">
+          <div class="inspector-title" id="inspTitle"></div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="status-badge" id="inspStatus"></span>
+            <button class="clear-btn" id="clearSelBtn" style="display:none;">Clear</button>
+          </div>
+        </div>
+        <div class="inspector-sub" id="inspSub"></div>
+        <div class="gauge-grid" id="inspGauges"></div>
+      </div>
 
       <div class="table-controls">
         <div class="filter-pills" id="filterPills"></div>
@@ -535,8 +554,8 @@ function buildOverlaySvg(c) {
       if (isDimmed) poly.classList.add("dimmed");
       poly.dataset.partId = String(part.id);
 
-      poly.addEventListener("mouseenter", () => { state.hoveredId = part.id; renderOverlaysAndTable(); });
-      poly.addEventListener("mouseleave", () => { state.hoveredId = null; renderOverlaysAndTable(); });
+      poly.addEventListener("mouseenter", () => { state.hoveredId = part.id; updateOverlayHighlight(); renderInspector(); });
+      poly.addEventListener("mouseleave", () => { state.hoveredId = null; updateOverlayHighlight(); renderInspector(); });
       poly.addEventListener("click", (ev) => {
         ev.stopPropagation();
         state.selectedId = (state.selectedId === part.id) ? null : part.id;
@@ -594,6 +613,7 @@ function buildOverlaySvg(c) {
     placedBoxes.push(chosen);
 
     const g = document.createElementNS(ns, "g");
+    g.dataset.badgePartId = String(part.id);
     if (isDimmed) g.setAttribute("opacity", "0.22");
     const rect = document.createElementNS(ns, "rect");
     rect.setAttribute("x", chosen[0]);
@@ -721,7 +741,6 @@ function renderKpis() {
 
 function renderInspector() {
   const c = activeCase();
-  const el = document.getElementById("inspector");
   const focusId = state.hoveredId ?? state.selectedId;
   let part = c.report.parts.find(p => p.id === focusId);
   if (!part) {
@@ -730,44 +749,44 @@ function renderInspector() {
   const sc = part.scores || {};
   const th = c.thresholds;
 
-  const gauge = (label, val, thresh, maxVal, unit = "") => {
+  const gauge = (label, val, thresh, maxVal, unit = "", digits = 1) => {
     const pct = Math.max(0, Math.min(100, (val / maxVal) * 100));
+    const tPct = Math.max(0, Math.min(100, (thresh / maxVal) * 100));
     const ok = val >= thresh;
     const col = ok ? "var(--present)" : "var(--absent)";
+    const fmt = (n) => Number(n).toFixed(digits);
     return `
       <div class="gauge">
         <div class="gauge-top">
           <span>${label}</span>
-          <span class="mono" style="color:${col}">${val}${unit} / ${thresh}${unit}</span>
+          <span class="mono" style="color:${col}">${fmt(val)}${unit} / ${fmt(thresh)}${unit}</span>
         </div>
         <div class="gauge-bar">
           <div class="gauge-fill" style="width:${pct}%;background:${col}"></div>
+          <div class="gauge-thresh" style="left:${tPct}%"></div>
         </div>
       </div>
     `;
   };
 
-  el.innerHTML = `
-    <div class="inspector-head">
-      <div class="inspector-title">#${part.id} ${esc(part.name)}</div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <span class="status-badge st-${esc(part.status)}">${esc(part.status)}</span>
-        ${state.selectedId !== null ? '<button class="clear-btn" id="clearSelBtn">Clear</button>' : ""}
-      </div>
-    </div>
-    <div class="inspector-sub">Kind: <b>${esc(part.kind)}</b> &middot; Reason: <span class="mono">${esc(part.reason)}</span></div>
-    <div class="gauge-grid">
-      ${gauge("Highlight", sc.highlight ?? 0, th.highlight_threshold, 80)}
-      ${gauge("Texture", sc.texture ?? 0, th.texture_threshold, 80)}
-      ${gauge("Coverage", sc.coverage ?? 0, th.edge_threshold, 1.0)}
-      ${gauge("Full-res Area", sc.area_fullres ?? 0, th.min_area_fullres, 35000, "px")}
-    </div>
+  document.getElementById("inspTitle").textContent = `#${part.id} ${part.name}`;
+  const badge = document.getElementById("inspStatus");
+  badge.className = `status-badge st-${part.status}`;
+  badge.textContent = part.status;
+  document.getElementById("clearSelBtn").style.display = state.selectedId !== null ? "inline-block" : "none";
+  document.getElementById("inspSub").innerHTML = `Kind: <b>${esc(part.kind)}</b> &middot; Reason: <span class="mono">${esc(part.reason)}</span>`;
+  document.getElementById("inspGauges").innerHTML = `
+    ${gauge("Highlight", sc.highlight ?? 0, th.highlight_threshold, 80, "", 1)}
+    ${gauge("Texture", sc.texture ?? 0, th.texture_threshold, 80, "", 1)}
+    ${gauge("Coverage", sc.coverage ?? 0, th.edge_threshold, 1.0, "", 2)}
+    ${gauge("Full-res Area", sc.area_fullres ?? 0, th.min_area_fullres, 35000, "px", 0)}
   `;
-  const clearBtn = document.getElementById("clearSelBtn");
-  if (clearBtn) {
-    clearBtn.addEventListener("click", () => { state.selectedId = null; renderAll(); });
-  }
 }
+
+document.getElementById("clearSelBtn").addEventListener("click", () => {
+  state.selectedId = null;
+  renderAll();
+});
 
 function renderFilterPills() {
   const s = activeCase().report.summary;
@@ -815,8 +834,8 @@ function renderTable() {
       <td class="mono">${(sc.texture ?? 0).toFixed(1)}</td>
       <td class="mono">${(sc.coverage ?? 0).toFixed(2)}</td>
     `;
-    tr.addEventListener("mouseenter", () => { state.hoveredId = p.id; renderOverlaysOnly(); renderInspector(); });
-    tr.addEventListener("mouseleave", () => { state.hoveredId = null; renderOverlaysOnly(); renderInspector(); });
+    tr.addEventListener("mouseenter", () => { state.hoveredId = p.id; updateOverlayHighlight(); renderInspector(); });
+    tr.addEventListener("mouseleave", () => { state.hoveredId = null; updateOverlayHighlight(); renderInspector(); });
     tr.addEventListener("click", () => {
       state.selectedId = (state.selectedId === p.id) ? null : p.id;
       renderAll();
@@ -825,17 +844,29 @@ function renderTable() {
   }
 }
 
+function updateOverlayHighlight() {
+  const focusId = state.hoveredId ?? state.selectedId;
+  document.querySelectorAll("svg polygon.part-poly").forEach((poly) => {
+    const pid = Number(poly.dataset.partId);
+    const isSelected = focusId === pid;
+    const isDimmed = focusId !== null && !isSelected;
+    poly.classList.toggle("selected", isSelected);
+    poly.classList.toggle("dimmed", isDimmed);
+    poly.setAttribute("stroke-width", isSelected ? "3.5" : "2");
+  });
+  document.querySelectorAll("svg g[data-badge-part-id]").forEach((g) => {
+    const pid = Number(g.dataset.badgePartId);
+    const isDimmed = focusId !== null && focusId !== pid;
+    g.setAttribute("opacity", isDimmed ? "0.22" : "1");
+  });
+}
+
 function renderOverlaysOnly() {
   const c = activeCase();
   document.querySelectorAll(".stage-wrap").forEach((wrap) => {
     const oldSvg = wrap.querySelector("svg");
     if (oldSvg) oldSvg.replaceWith(buildOverlaySvg(c));
   });
-}
-
-function renderOverlaysAndTable() {
-  renderOverlaysOnly();
-  renderInspector();
 }
 
 function renderAll() {
