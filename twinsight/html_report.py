@@ -1094,7 +1094,12 @@ def write_html_viewer(
         }
         for b in bundles
     ]
-    serialized = json.dumps(payload, allow_nan=False).replace("</", "<\\/")
+    serialized = (
+        json.dumps(payload, allow_nan=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
     html_text = (
         _HTML_TEMPLATE
         .replace("__TITLE__", html.escape(title))
