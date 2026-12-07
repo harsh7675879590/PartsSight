@@ -68,3 +68,24 @@ def test_cli_smoke_testcase2(tmp_path: Path):
     assert payload["summary"]["ABSENT"] == 2
     absent_ids = {p["id"] for p in payload["parts"] if p["status"] == "ABSENT"}
     assert absent_ids == {30, 31}
+
+    out_html = out_png.with_suffix(".html")
+    assert out_html.exists()
+    html_text = out_html.read_text(encoding="utf-8")
+    assert "TwinSight Inspection Viewer" in html_text
+    assert "Bolts_M8_2" in html_text
+
+
+def test_cli_dashboard_and_missing_file_handling(tmp_path: Path):
+    dash_html = tmp_path / "index.html"
+    rc = cli_main(["--dashboard", str(DATA_DIR), "--out", str(dash_html)])
+    assert rc == 0
+    assert dash_html.exists()
+    text = dash_html.read_text(encoding="utf-8")
+    assert "BG_00_TestImage3.png" in text
+    assert "TestCase2" in text
+
+    bad_rc = cli_main(
+        ["--dir", str(DATA_DIR), "--real", "DOES_NOT_EXIST.png", "--out", str(tmp_path / "bad.png")]
+    )
+    assert bad_rc == 1

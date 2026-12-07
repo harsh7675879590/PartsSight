@@ -19,9 +19,12 @@ python part_presence.py --dir data --real BG_00_TestImage3.png --out results/cas
 
 # Case 2 (different object and JSON part names)
 python part_presence.py --dir data/TestCase2 --real BG_00.png --out results/case2_BG_00.png
+
+# Generate multi-case interactive HTML inspection dashboard
+python part_presence.py --dashboard data --out results/index.html
 ```
 
-Each run prints a per-part status table and writes both `<out>.png` (3-panel diagnostic overlay) and `<out>.json` (structured scores, statuses, and reasons).
+Each single-image run prints a per-part status table and writes `<out>.png` (3-panel diagnostic overlay), `<out>.json` (structured scores, statuses, and reasons), and `<out>.html` (interactive inspection viewer; pass `--no-html` to skip).
 
 ## Tests
 

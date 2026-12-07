@@ -2,10 +2,12 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from twinsight.config import load_config
 from twinsight.decide import evaluate_sample
+from twinsight.html_report import CaseBundle, build_case_bundle, write_html_viewer
 from twinsight.io import load_sample
 from twinsight.render import render_report
 
@@ -15,13 +17,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="TwinSight: CAD-to-Real Part Presence Verification"
     )
-    parser.add_argument("--dir", required=True, help="Directory containing CAD, mask, JSON, and real images")
-    parser.add_argument("--real", required=True, help="Real photograph filename inside --dir")
+    parser.add_argument("--dir", help="Directory containing CAD, mask, JSON, and real images")
+    parser.add_argument("--real", help="Real photograph filename inside --dir")
     parser.add_argument("--cad", default="FG_00.png", help="CAD render filename (default: FG_00.png)")
     parser.add_argument("--mask", default="Mask_00_00.bmp", help="Mask BMP filename (default: Mask_00_00.bmp)")
     parser.add_argument("--json", default="0000.json", help="Part manifest JSON filename (default: 0000.json)")
     parser.add_argument("--config", default=None, help="Optional path to config.yaml")
-    parser.add_argument("--out", required=True, help="Output PNG path (JSON written alongside as <out>.json)")
+    parser.add_argument("--out", required=True, help="Output PNG path (or HTML path when --dashboard is set)")
+    parser.add_argument("--no-html", action="store_true", help="Skip generating the interactive .html report")
+    parser.add_argument(
+        "--dashboard",
+        metavar="DATA_ROOT",
+        default=None,
+        help="Generate a multi-case interactive HTML dashboard from all samples under DATA_ROOT",
+    )
     return parser
 
 
@@ -40,32 +49,88 @@ def _print_table(report) -> None:
     print("Summary:", report.summary)
 
 
+def _discover_dashboard_cases(data_root: Path) -> list[tuple[Path, str, str]]:
+    """Discover (sample_dir, real_filename, human_label) tuples under data_root."""
+    candidates: list[tuple[Path, str, str]] = []
+    search_dirs = [data_root] + sorted(p for p in data_root.iterdir() if p.is_dir())
+    for folder in search_dirs:
+        if not (folder / "Mask_00_00.bmp").exists() or not (folder / "0000.json").exists():
+            continue
+        reals = sorted(
+            f.name
+            for f in folder.glob("BG_*.png")
+            if f.is_file()
+        )
+        prefix = "Case 1" if folder == data_root else folder.name
+        for r in reals:
+            short = r.replace("BG_00_", "").replace(".png", "")
+            label = f"{prefix} · {short}"
+            candidates.append((folder, r, label))
+    return candidates
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run TwinSight verification from CLI arguments."""
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    cfg = load_config(args.config)
-    sample = load_sample(
-        sample_dir=args.dir,
-        real_filename=args.real,
-        cad_filename=args.cad,
-        mask_filename=args.mask,
-        json_filename=args.json,
-        structural_keywords=cfg.structural_keywords,
-    )
-    report, evidences = evaluate_sample(sample, cfg)
-    _print_table(report)
+    try:
+        cfg = load_config(args.config)
 
-    out_png = Path(args.out)
-    out_png.parent.mkdir(parents=True, exist_ok=True)
-    render_report(sample, report, evidences, out_png, scale=cfg.scale)
+        if args.dashboard:
+            data_root = Path(args.dashboard)
+            if not data_root.exists():
+                raise FileNotFoundError(f"Dashboard data root not found: {data_root}")
+            discovered = _discover_dashboard_cases(data_root)
+            if not discovered:
+                raise FileNotFoundError(f"No valid sample directories found under: {data_root}")
+            bundles: list[CaseBundle] = []
+            for sample_dir, real_name, label in discovered:
+                sample = load_sample(
+                    sample_dir=sample_dir,
+                    real_filename=real_name,
+                    cad_filename=args.cad,
+                    mask_filename=args.mask,
+                    json_filename=args.json,
+                    structural_keywords=cfg.structural_keywords,
+                )
+                report, evidences = evaluate_sample(sample, cfg)
+                bundles.append(build_case_bundle(sample, report, evidences, cfg, label=label))
+            out_html = write_html_viewer(bundles, args.out, title="TwinSight Multi-Case Inspection Dashboard")
+            print(f"Saved dashboard ({len(bundles)} cases): {out_html}")
+            return 0
 
-    out_json = out_png.with_suffix(".json")
-    out_json.write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
-    print(f"Saved: {out_png}")
-    print(f"Saved: {out_json}")
-    return 0
+        if not args.dir or not args.real:
+            parser.error("--dir and --real are required unless --dashboard is specified.")
+
+        sample = load_sample(
+            sample_dir=args.dir,
+            real_filename=args.real,
+            cad_filename=args.cad,
+            mask_filename=args.mask,
+            json_filename=args.json,
+            structural_keywords=cfg.structural_keywords,
+        )
+        report, evidences = evaluate_sample(sample, cfg)
+        _print_table(report)
+
+        out_png = Path(args.out)
+        out_png.parent.mkdir(parents=True, exist_ok=True)
+        render_report(sample, report, evidences, out_png, scale=cfg.scale)
+
+        out_json = out_png.with_suffix(".json")
+        out_json.write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
+        print(f"Saved: {out_png}")
+        print(f"Saved: {out_json}")
+
+        if not args.no_html:
+            bundle = build_case_bundle(sample, report, evidences, cfg)
+            out_html = write_html_viewer([bundle], out_png.with_suffix(".html"), title=f"TwinSight · {report.image}")
+            print(f"Saved: {out_html}")
+        return 0
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
