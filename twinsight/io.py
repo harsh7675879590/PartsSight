@@ -2,6 +2,8 @@
 
 import json
 import math
+import os
+import tempfile
 from pathlib import Path
 
 import cv2
@@ -164,3 +166,27 @@ def downscale_image(img: np.ndarray, scale: float, is_mask: bool = False) -> np.
     new_size = (max(1, int(round(w * scale))), max(1, int(round(h * scale))))
     interp = cv2.INTER_NEAREST if is_mask else cv2.INTER_AREA
     return cv2.resize(img, new_size, interpolation=interp)
+
+
+def atomic_write_text(path: str | Path, content: str, encoding: str = "utf-8") -> Path:
+    """Write text atomically via a same-directory temp file and os.replace."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding=encoding,
+            dir=target.parent,
+            prefix=f".{target.stem}_",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            fh.write(content)
+            tmp_path = Path(fh.name)
+        os.replace(tmp_path, target)
+    except Exception:
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+    return target

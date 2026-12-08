@@ -13,6 +13,7 @@ min_eroded_pixels: 30
 dominant_min_ratio: 0.25
 dominant_min_pixels: 20
 silhouette_lab_dist: 22.0
+min_alignment_iou: 0.50
 
 # Part classification keywords (case-insensitive substring match)
 structural_keywords:

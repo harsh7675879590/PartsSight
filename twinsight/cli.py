@@ -8,7 +8,7 @@ from pathlib import Path
 from twinsight.config import load_config
 from twinsight.decide import evaluate_sample
 from twinsight.html_report import CaseBundle, build_case_bundle, write_html_viewer
-from twinsight.io import load_sample
+from twinsight.io import atomic_write_text, load_sample
 from twinsight.render import render_report
 
 
@@ -135,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         render_report(sample, report, evidences, out_png, scale=cfg.scale)
 
         out_json = out_png.with_suffix(".json")
-        out_json.write_text(json.dumps(report.to_dict(), indent=2, allow_nan=False), encoding="utf-8")
+        atomic_write_text(out_json, json.dumps(report.to_dict(), indent=2, allow_nan=False))
         print(f"Saved: {out_png}")
         print(f"Saved: {out_json}")
 

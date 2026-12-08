@@ -1,6 +1,8 @@
 """3-panel diagnostic visualization renderer for TwinSight."""
 
 from pathlib import Path
+import os
+import tempfile
 import textwrap
 
 import cv2
@@ -271,6 +273,21 @@ def render_report(
     plt.tight_layout(rect=(0.01, 0.10, 0.99, 0.87))
     out_file = Path(out_path)
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_file, facecolor=fig.get_facecolor(), bbox_inches="tight")
-    plt.close(fig)
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=out_file.parent,
+            prefix=f".{out_file.stem}_",
+            suffix=out_file.suffix or ".png",
+            delete=False,
+        ) as fh:
+            tmp_path = Path(fh.name)
+        fig.savefig(tmp_path, facecolor=fig.get_facecolor(), bbox_inches="tight")
+        os.replace(tmp_path, out_file)
+    except Exception:
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+    finally:
+        plt.close(fig)
     return out_file

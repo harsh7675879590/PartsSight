@@ -75,6 +75,8 @@ class VerificationReport:
     panel_lightness: float
     summary: dict[str, int]
     parts: list[PartResult]
+    alignment: dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize the verification report to a JSON-compatible dictionary."""
@@ -82,6 +84,8 @@ class VerificationReport:
             "image": self.image,
             "sample_dir": self.sample_dir,
             "panel_lightness": round(self.panel_lightness, 2),
+            "alignment": self.alignment,
+            "metadata": self.metadata,
             "summary": self.summary,
             "parts": [p.to_dict() for p in self.parts],
         }

@@ -12,6 +12,7 @@ import numpy as np
 
 from twinsight.config import TwinSightConfig
 from twinsight.evidence import PartEvidence
+from twinsight.io import atomic_write_text
 from twinsight.models import SampleData, VerificationReport
 
 
@@ -1105,7 +1106,4 @@ def write_html_viewer(
         .replace("__TITLE__", html.escape(title))
         .replace("__CASES_JSON__", serialized)
     )
-    target = Path(out_path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(html_text, encoding="utf-8")
-    return target
+    return atomic_write_text(out_path, html_text, encoding="utf-8")

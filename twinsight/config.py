@@ -51,6 +51,7 @@ class TwinSightConfig:
     dominant_min_ratio: float = 0.25
     dominant_min_pixels: int = 20
     silhouette_lab_dist: float = 22.0
+    min_alignment_iou: float = 0.50
     structural_keywords: tuple[str, ...] = ("box", "cover", "plate")
     panel_keywords: tuple[str, ...] = ("box",)
 
@@ -67,6 +68,7 @@ class TwinSightConfig:
             "edge_threshold",
             "dominant_min_ratio",
             "silhouette_lab_dist",
+            "min_alignment_iou",
         ):
             val = getattr(self, name)
             if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
@@ -76,7 +78,7 @@ class TwinSightConfig:
             raise ValueError(f"Config 'scale' must be in (0, 4.0], got {self.scale}")
         if self.min_area_fullres < 0:
             raise ValueError(f"Config 'min_area_fullres' must be >= 0, got {self.min_area_fullres}")
-        for ratio_name in ("coverage_threshold", "edge_threshold", "dominant_min_ratio"):
+        for ratio_name in ("coverage_threshold", "edge_threshold", "dominant_min_ratio", "min_alignment_iou"):
             r = getattr(self, ratio_name)
             if not (0.0 <= r <= 1.0):
                 raise ValueError(f"Config '{ratio_name}' must be in [0.0, 1.0], got {r}")
@@ -129,6 +131,7 @@ def load_config(path: str | Path | None = None) -> TwinSightConfig:
         dominant_min_ratio=_as_float(raw, "dominant_min_ratio", 0.25),
         dominant_min_pixels=_as_int(raw, "dominant_min_pixels", 20),
         silhouette_lab_dist=_as_float(raw, "silhouette_lab_dist", 22.0),
+        min_alignment_iou=_as_float(raw, "min_alignment_iou", 0.50),
         structural_keywords=_as_keywords(raw, "structural_keywords", ("box", "cover", "plate")),
         panel_keywords=_as_keywords(raw, "panel_keywords", ("box",)),
     )

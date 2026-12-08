@@ -1,0 +1,1006 @@
+{
+  "schema_version": "1.0",
+  "description": "Verified per-(image, part) ground truth for TwinSight Case 1 and Case 2",
+  "images": [
+    {
+      "case": "Case1",
+      "sample_dir": "data",
+      "image": "BG_00.png",
+      "note": "Complete reference photo with all visible parts installed",
+      "parts": [
+        {
+          "id": 1,
+          "name": "side_cover",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=4333 px)"
+        },
+        {
+          "id": 2,
+          "name": "box",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 3,
+          "name": "slanted_plate",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=358 px)"
+        },
+        {
+          "id": 4,
+          "name": "small_washer_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=700 px)"
+        },
+        {
+          "id": 5,
+          "name": "small_washer_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=531 px)"
+        },
+        {
+          "id": 6,
+          "name": "large_washer_5",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 7,
+          "name": "large_washer_4",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 8,
+          "name": "large_washer_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 9,
+          "name": "large_washer_2",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 10,
+          "name": "large_washer_1",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 11,
+          "name": "M10_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=291 px)"
+        },
+        {
+          "id": 12,
+          "name": "M10_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=211 px)"
+        },
+        {
+          "id": 13,
+          "name": "M10_nuts_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=199 px)"
+        },
+        {
+          "id": 14,
+          "name": "M10_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=72 px)"
+        },
+        {
+          "id": 15,
+          "name": "M10_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=105 px)"
+        },
+        {
+          "id": 16,
+          "name": "M8_nuts_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 17,
+          "name": "M8_nuts_6",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=267 px)"
+        },
+        {
+          "id": 18,
+          "name": "M8_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=114 px)"
+        },
+        {
+          "id": 19,
+          "name": "M8_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=84 px)"
+        },
+        {
+          "id": 20,
+          "name": "M8_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=394 px)"
+        },
+        {
+          "id": 21,
+          "name": "M8_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=109 px)"
+        },
+        {
+          "id": 22,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 23,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 24,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 25,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 26,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 27,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "expected_status": "UNCERTAIN",
+          "reason": "Exterior left-edge nut head partially occluded/contaminated by bedspread edge in photo"
+        },
+        {
+          "id": 28,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=18 px)"
+        },
+        {
+          "id": 29,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 30,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 31,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 32,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        }
+      ]
+    },
+    {
+      "case": "Case1",
+      "sample_dir": "data",
+      "image": "BG_00_TestImage.png",
+      "note": "Top-right bolt (#24) and washer (#10) erased",
+      "parts": [
+        {
+          "id": 1,
+          "name": "side_cover",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=4333 px)"
+        },
+        {
+          "id": 2,
+          "name": "box",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 3,
+          "name": "slanted_plate",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=358 px)"
+        },
+        {
+          "id": 4,
+          "name": "small_washer_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=700 px)"
+        },
+        {
+          "id": 5,
+          "name": "small_washer_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=531 px)"
+        },
+        {
+          "id": 6,
+          "name": "large_washer_5",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 7,
+          "name": "large_washer_4",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 8,
+          "name": "large_washer_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 9,
+          "name": "large_washer_2",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 10,
+          "name": "large_washer_1",
+          "expected_status": "ABSENT",
+          "reason": "Part #10 physically erased/absent in BG_00_TestImage.png"
+        },
+        {
+          "id": 11,
+          "name": "M10_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=291 px)"
+        },
+        {
+          "id": 12,
+          "name": "M10_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=211 px)"
+        },
+        {
+          "id": 13,
+          "name": "M10_nuts_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=199 px)"
+        },
+        {
+          "id": 14,
+          "name": "M10_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=72 px)"
+        },
+        {
+          "id": 15,
+          "name": "M10_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=105 px)"
+        },
+        {
+          "id": 16,
+          "name": "M8_nuts_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 17,
+          "name": "M8_nuts_6",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=267 px)"
+        },
+        {
+          "id": 18,
+          "name": "M8_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=114 px)"
+        },
+        {
+          "id": 19,
+          "name": "M8_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=84 px)"
+        },
+        {
+          "id": 20,
+          "name": "M8_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=394 px)"
+        },
+        {
+          "id": 21,
+          "name": "M8_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=109 px)"
+        },
+        {
+          "id": 22,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 23,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 24,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "expected_status": "ABSENT",
+          "reason": "Part #24 physically erased/absent in BG_00_TestImage.png"
+        },
+        {
+          "id": 25,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 26,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 27,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "expected_status": "UNCERTAIN",
+          "reason": "Exterior left-edge nut head partially occluded/contaminated by bedspread edge in photo"
+        },
+        {
+          "id": 28,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=18 px)"
+        },
+        {
+          "id": 29,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 30,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 31,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 32,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        }
+      ]
+    },
+    {
+      "case": "Case1",
+      "sample_dir": "data",
+      "image": "BG_00_TestImage2.png",
+      "note": "Smudged halo around top-right bolt (#10/#24), both physically present",
+      "parts": [
+        {
+          "id": 1,
+          "name": "side_cover",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=4333 px)"
+        },
+        {
+          "id": 2,
+          "name": "box",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 3,
+          "name": "slanted_plate",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=358 px)"
+        },
+        {
+          "id": 4,
+          "name": "small_washer_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=700 px)"
+        },
+        {
+          "id": 5,
+          "name": "small_washer_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=531 px)"
+        },
+        {
+          "id": 6,
+          "name": "large_washer_5",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 7,
+          "name": "large_washer_4",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 8,
+          "name": "large_washer_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 9,
+          "name": "large_washer_2",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 10,
+          "name": "large_washer_1",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 11,
+          "name": "M10_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=291 px)"
+        },
+        {
+          "id": 12,
+          "name": "M10_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=211 px)"
+        },
+        {
+          "id": 13,
+          "name": "M10_nuts_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=199 px)"
+        },
+        {
+          "id": 14,
+          "name": "M10_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=72 px)"
+        },
+        {
+          "id": 15,
+          "name": "M10_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=105 px)"
+        },
+        {
+          "id": 16,
+          "name": "M8_nuts_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 17,
+          "name": "M8_nuts_6",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=267 px)"
+        },
+        {
+          "id": 18,
+          "name": "M8_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=114 px)"
+        },
+        {
+          "id": 19,
+          "name": "M8_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=84 px)"
+        },
+        {
+          "id": 20,
+          "name": "M8_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=394 px)"
+        },
+        {
+          "id": 21,
+          "name": "M8_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=109 px)"
+        },
+        {
+          "id": 22,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 23,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 24,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 25,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 26,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 27,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "expected_status": "UNCERTAIN",
+          "reason": "Exterior left-edge nut head partially occluded/contaminated by bedspread edge in photo"
+        },
+        {
+          "id": 28,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=18 px)"
+        },
+        {
+          "id": 29,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 30,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 31,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 32,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        }
+      ]
+    },
+    {
+      "case": "Case1",
+      "sample_dir": "data",
+      "image": "BG_00_TestImage3.png",
+      "note": "Top-left bolt head (#25) erased while underlying washer (#7) remains intact",
+      "parts": [
+        {
+          "id": 1,
+          "name": "side_cover",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=4333 px)"
+        },
+        {
+          "id": 2,
+          "name": "box",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 3,
+          "name": "slanted_plate",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=358 px)"
+        },
+        {
+          "id": 4,
+          "name": "small_washer_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=700 px)"
+        },
+        {
+          "id": 5,
+          "name": "small_washer_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=531 px)"
+        },
+        {
+          "id": 6,
+          "name": "large_washer_5",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 7,
+          "name": "large_washer_4",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 8,
+          "name": "large_washer_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 9,
+          "name": "large_washer_2",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 10,
+          "name": "large_washer_1",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 11,
+          "name": "M10_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=291 px)"
+        },
+        {
+          "id": 12,
+          "name": "M10_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=211 px)"
+        },
+        {
+          "id": 13,
+          "name": "M10_nuts_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=199 px)"
+        },
+        {
+          "id": 14,
+          "name": "M10_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=72 px)"
+        },
+        {
+          "id": 15,
+          "name": "M10_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=105 px)"
+        },
+        {
+          "id": 16,
+          "name": "M8_nuts_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 17,
+          "name": "M8_nuts_6",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=267 px)"
+        },
+        {
+          "id": 18,
+          "name": "M8_nuts_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=114 px)"
+        },
+        {
+          "id": 19,
+          "name": "M8_nuts_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=84 px)"
+        },
+        {
+          "id": 20,
+          "name": "M8_nuts_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=394 px)"
+        },
+        {
+          "id": 21,
+          "name": "M8_nuts_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=109 px)"
+        },
+        {
+          "id": 22,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 23,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 24,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 25,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "expected_status": "ABSENT",
+          "reason": "Part #25 physically erased/absent in BG_00_TestImage3.png"
+        },
+        {
+          "id": 26,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        },
+        {
+          "id": 27,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "expected_status": "UNCERTAIN",
+          "reason": "Exterior left-edge nut head partially occluded/contaminated by bedspread edge in photo"
+        },
+        {
+          "id": 28,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=18 px)"
+        },
+        {
+          "id": 29,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 30,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 31,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Hidden or minor border sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 32,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph and CAD view"
+        }
+      ]
+    },
+    {
+      "case": "Case2",
+      "sample_dir": "data/TestCase2",
+      "image": "BG_00.png",
+      "note": "Real photo of back/side cover with top two bolts (#30, #31) physically missing",
+      "parts": [
+        {
+          "id": 1,
+          "name": "Side cover 2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 2,
+          "name": "Side cover-1",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph"
+        },
+        {
+          "id": 3,
+          "name": "Large_washer-2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 4,
+          "name": "Large_washer-3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=40 px)"
+        },
+        {
+          "id": 5,
+          "name": "Large_washer-4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=37 px)"
+        },
+        {
+          "id": 6,
+          "name": "Large_washer-5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 7,
+          "name": "Large_washer-1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=58 px)"
+        },
+        {
+          "id": 8,
+          "name": "Small_Washer_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=1513 px)"
+        },
+        {
+          "id": 9,
+          "name": "Small_Washer_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=1000 px)"
+        },
+        {
+          "id": 10,
+          "name": "Nuts_M10_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 11,
+          "name": "Nuts_M10_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=24 px)"
+        },
+        {
+          "id": 12,
+          "name": "Nuts_M10_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 13,
+          "name": "Nuts_M10_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 14,
+          "name": "Nuts_M10_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=60 px)"
+        },
+        {
+          "id": 15,
+          "name": "Bolts_M10_5",
+          "expected_status": "PRESENT",
+          "reason": "Physically present at bottom-left exterior edge (pipeline edge-gates to UNCERTAIN)"
+        },
+        {
+          "id": 16,
+          "name": "Bolts_M10_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=1746 px)"
+        },
+        {
+          "id": 17,
+          "name": "Bolts_M10_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=787 px)"
+        },
+        {
+          "id": 18,
+          "name": "Bolts_M10_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 19,
+          "name": "Bolts_M10_1",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph"
+        },
+        {
+          "id": 20,
+          "name": "Nuts_M8_6",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 21,
+          "name": "Nuts_M8_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=66 px)"
+        },
+        {
+          "id": 22,
+          "name": "Nuts_M8_4",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=122 px)"
+        },
+        {
+          "id": 23,
+          "name": "Nuts_M8_3",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=129 px)"
+        },
+        {
+          "id": 24,
+          "name": "Nuts_M8_2",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=2267 px)"
+        },
+        {
+          "id": 25,
+          "name": "Nuts_M8_1",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=30 px)"
+        },
+        {
+          "id": 26,
+          "name": "Bolts_M8_6",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 27,
+          "name": "Bolts_M8_5",
+          "expected_status": "NOT_VISIBLE",
+          "reason": "Occluded behind box/plate or minor sliver in this CAD view (raw mask area=0 px)"
+        },
+        {
+          "id": 28,
+          "name": "Bolts_M8_4",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph"
+        },
+        {
+          "id": 29,
+          "name": "Bolts_M8_3",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph"
+        },
+        {
+          "id": 30,
+          "name": "Bolts_M8_2",
+          "expected_status": "ABSENT",
+          "reason": "Top plate bolt missing; empty circular bolt hole visible in real photograph"
+        },
+        {
+          "id": 31,
+          "name": "Bolts_M8_1",
+          "expected_status": "ABSENT",
+          "reason": "Top plate bolt missing; empty circular bolt hole visible in real photograph"
+        },
+        {
+          "id": 32,
+          "name": "Box",
+          "expected_status": "PRESENT",
+          "reason": "Visibly present in real photograph"
+        }
+      ]
+    }
+  ]
+}
