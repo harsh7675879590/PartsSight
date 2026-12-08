@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 
 from twinsight.calibrate import calibrate_panel
+from twinsight.cli import main as cli_main
 from twinsight.config import TwinSightConfig, load_config
 from twinsight.decide import decide_part, evaluate_sample
 from twinsight.evidence import ClassicalScorer, PartEvidence
@@ -326,3 +327,122 @@ def test_deterministic_execution_and_render_html_edge_cases(tmp_path: Path):
     html_text = html_file.read_text(encoding="utf-8")
     assert "&lt;img src=x onerror=1&gt;" in html_text
     assert "<script>alert(" not in html_text
+
+
+def test_ground_truth_manifest_accuracy():
+    cfg = load_config()
+    gt = json.loads((Path(__file__).resolve().parent / "ground_truth.json").read_text(encoding="utf-8"))
+    root = Path(__file__).resolve().parent.parent
+    tp = fp = fn = 0
+    for img_entry in gt["images"]:
+        sample = load_sample(
+            root / img_entry["sample_dir"],
+            img_entry["image"],
+            structural_keywords=cfg.structural_keywords,
+        )
+        rep, _ = evaluate_sample(sample, cfg)
+        assert rep.alignment["ok"] is True
+        actual = {p.id: p.status for p in rep.parts}
+        for gp in img_entry["parts"]:
+            exp = gp["expected_status"]
+            act = actual[gp["id"]]
+            if exp == "ABSENT" and act == "ABSENT":
+                tp += 1
+            elif exp != "ABSENT" and act == "ABSENT":
+                fp += 1
+            elif exp == "ABSENT" and act != "ABSENT":
+                fn += 1
+    assert tp == 5
+    assert fp == 0
+    assert fn == 0
+
+
+def test_mask_association_duplicate_names_and_unlisted_ids(tmp_path: Path):
+    h, w = 160, 160
+    real = np.full((h, w, 3), 100, dtype=np.uint8)
+    real[20:140, 20:140] = 105
+    real[40:70, 40:70] = 180
+    real[45:65:2, 45:65:2] = 95
+    mask = np.zeros((h, w, 3), dtype=np.uint8)
+    mask[20:140, 20:140, 2] = 2
+    mask[40:70, 40:70, 2] = 10
+    mask[90:125, 90:125, 2] = 99  # unlisted in JSON!
+
+    d = tmp_path / "unlisted"
+    _write_synthetic_sample(
+        d,
+        real,
+        real,
+        mask,
+        [
+            {"Name": "box", "StencilValue": 2},
+            {"Name": "dup_bolt", "StencilValue": 10},
+            {"Name": "dup_bolt", "StencilValue": 11},  # duplicate name, distinct ID
+        ],
+    )
+    cfg = TwinSightConfig(scale=1.0, min_area_fullres=400)
+    sample = load_sample(d, "BG_00.png")
+    rep, _ = evaluate_sample(sample, cfg)
+    assert rep.metadata["duplicate_part_names"] == ["dup_bolt"]
+    unlisted = rep.metadata["unlisted_mask_ids"]
+    assert len(unlisted) == 1 and unlisted[0]["id"] == 99
+
+
+def test_neighbor_evidence_leakage_isolation():
+    cfg = load_config()
+    sample = load_sample(DATA_DIR, "BG_00_TestImage.png", structural_keywords=cfg.structural_keywords)
+    im = sample.real_bgr.copy()
+    m24 = sample.mask == 24
+    ring = (cv2.dilate(m24.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0) & (~m24)
+    im[ring] = (255, 255, 255)
+    sample.real_bgr = im
+    rep, _ = evaluate_sample(sample, cfg)
+    p24 = next(p for p in rep.parts if p.id == 24)
+    assert p24.status == Status.ABSENT.value
+
+
+def test_alignment_failure_gate_refuses_confident_verdicts():
+    cfg = load_config()
+    base = load_sample(DATA_DIR, "BG_00_TestImage.png", structural_keywords=cfg.structural_keywords)
+    h, w = base.real_bgr.shape[:2]
+
+    for fn in [
+        lambda im: cv2.warpAffine(im, np.float32([[1, 0, 180], [0, 1, 180]]), (w, h)),
+        lambda im: cv2.warpAffine(im, cv2.getRotationMatrix2D((w / 2.0, h / 2.0), 35.0, 1.0), (w, h)),
+        lambda im: np.full_like(im, 240),
+    ]:
+        bad = load_sample(DATA_DIR, "BG_00_TestImage.png", structural_keywords=cfg.structural_keywords)
+        bad.real_bgr = fn(base.real_bgr)
+        rep, _ = evaluate_sample(bad, cfg)
+        assert rep.alignment["ok"] is False
+        assert rep.summary["PRESENT"] == 0
+        assert rep.summary["ABSENT"] == 0
+
+
+def test_report_metadata_and_atomic_nested_outputs(tmp_path: Path):
+    out_png = tmp_path / "nested" / "sub" / "report.png"
+    # Pre-seed an existing file to verify safe atomic overwrite
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    out_png.write_bytes(b"stale")
+    out_png.with_suffix(".json").write_text("stale", encoding="utf-8")
+
+    rc = cli_main(
+        [
+            "--dir",
+            str(DATA_DIR / "TestCase2"),
+            "--real",
+            "BG_00.png",
+            "--out",
+            str(out_png),
+        ]
+    )
+    assert rc == 0
+    payload = json.loads(out_png.with_suffix(".json").read_text(encoding="utf-8"))
+    assert payload["alignment"]["ok"] is True
+    assert payload["alignment"]["edge_alignment"] >= 0.90
+    meta = payload["metadata"]
+    assert meta["cad_filename"] == "FG_00.png"
+    assert meta["image_dimensions"] == {"width": 2902, "height": 2176}
+    assert meta["working_dimensions"]["scale"] == 0.5
+    assert "opencv" in meta["software_versions"]
+    assert "min_edge_alignment" in meta["config"]

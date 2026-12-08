@@ -28,6 +28,7 @@ def decide_part(
     config: TwinSightConfig,
     alignment_ok: bool = True,
     alignment_iou: float | None = None,
+    edge_alignment: float | None = None,
 ) -> PartResult:
     """Apply visibility gate, alignment gate, validity checks, class rules, and edge gate."""
     part = ev.part
@@ -50,6 +51,7 @@ def decide_part(
 
     if not alignment_ok:
         iou_str = f"{alignment_iou:.2f}" if alignment_iou is not None else "n/a"
+        edge_str = f"{edge_alignment:.2f}" if edge_alignment is not None else "n/a"
         return PartResult(
             id=part.id,
             name=part.name,
@@ -57,7 +59,8 @@ def decide_part(
             status=Status.UNCERTAIN.value,
             scores=scores,
             reason=(
-                f"alignment confidence low (silhouette IoU {iou_str} < {config.min_alignment_iou:.2f})"
+                f"alignment confidence low (IoU={iou_str}>={config.min_alignment_iou:.2f}, "
+                f"edge_align={edge_str}>={config.min_edge_alignment:.2f})"
             ),
         )
 
@@ -150,9 +153,24 @@ def evaluate_sample(
     union = int((hull_s | cad_fg_s).sum())
     if union > 0 and cad_fg_s.any():
         alignment_iou = float((hull_s & cad_fg_s).sum() / union)
-        alignment_ok = alignment_iou >= config.min_alignment_iou
+        cad_s = downscale_image(sample.cad_bgr, config.scale, is_mask=False)
+        cad_gray = cv2.cvtColor(cad_s, cv2.COLOR_BGR2GRAY)
+        real_gray = cv2.cvtColor(real_s, cv2.COLOR_BGR2GRAY)
+        c_edges = (cv2.Canny(cad_gray, 50, 140) > 0) & cad_fg_s
+        if int(c_edges.sum()) >= 20:
+            r_edges = cv2.Canny(real_gray, 40, 120)
+            rad = max(3, int(round(24 * config.scale)))
+            dil = cv2.dilate(r_edges, np.ones((2 * rad + 1, 2 * rad + 1), np.uint8)) > 0
+            edge_alignment = float(dil[c_edges].mean())
+        else:
+            edge_alignment = 1.0
+        alignment_ok = (
+            alignment_iou >= config.min_alignment_iou
+            and edge_alignment >= config.min_edge_alignment
+        )
     else:
         alignment_iou = 0.0
+        edge_alignment = 1.0
         # Empty CAD mask has no visible parts to verify, so alignment gate is N/A.
         alignment_ok = not cad_fg_s.any()
 
@@ -173,6 +191,7 @@ def evaluate_sample(
             config,
             alignment_ok=alignment_ok,
             alignment_iou=alignment_iou,
+            edge_alignment=edge_alignment,
         )
         for ev in evidences
     ]
@@ -205,6 +224,8 @@ def evaluate_sample(
         alignment={
             "silhouette_iou": round(alignment_iou, 4),
             "min_alignment_iou": config.min_alignment_iou,
+            "edge_alignment": round(edge_alignment, 4),
+            "min_edge_alignment": config.min_edge_alignment,
             "ok": alignment_ok,
         },
         metadata={
