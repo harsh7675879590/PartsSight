@@ -2,6 +2,60 @@
   "image": "BG_00.png",
   "sample_dir": "data",
   "panel_lightness": 98.0,
+  "alignment": {
+    "silhouette_iou": 0.9489,
+    "min_alignment_iou": 0.5,
+    "edge_alignment": 0.9687,
+    "min_edge_alignment": 0.8,
+    "ok": true
+  },
+  "metadata": {
+    "cad_filename": "FG_00.png",
+    "mask_filename": "Mask_00_00.bmp",
+    "json_filename": "0000.json",
+    "image_dimensions": {
+      "width": 4032,
+      "height": 3024
+    },
+    "working_dimensions": {
+      "width": 2016,
+      "height": 1512,
+      "scale": 0.5
+    },
+    "unlisted_mask_ids": [],
+    "duplicate_part_names": [],
+    "config": {
+      "scale": 0.5,
+      "min_area_fullres": 2500,
+      "highlight_threshold": 22.0,
+      "texture_threshold": 12.0,
+      "coverage_threshold": 0.6,
+      "edge_threshold": 0.6,
+      "panel_erode_kernel": 7,
+      "part_erode_kernel": 3,
+      "min_eroded_pixels": 30,
+      "dominant_min_ratio": 0.25,
+      "dominant_min_pixels": 20,
+      "silhouette_lab_dist": 22.0,
+      "min_alignment_iou": 0.5,
+      "min_edge_alignment": 0.8,
+      "structural_keywords": [
+        "box",
+        "cover",
+        "plate"
+      ],
+      "panel_keywords": [
+        "box"
+      ]
+    },
+    "software_versions": {
+      "twinsight": "0.1.0",
+      "python": "3.12.4",
+      "opencv": "4.13.0",
+      "numpy": "2.4.2",
+      "matplotlib": "3.10.8"
+    }
+  },
   "summary": {
     "PRESENT": 13,
     "ABSENT": 0,
