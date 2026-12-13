@@ -1,0 +1,17 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Packaging / build artifacts
+*.egg-info/
+dist/
+build/
+
+# Temporary / OS files
+*.tmp
+.DS_Store
+Thumbs.db
