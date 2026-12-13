@@ -15,6 +15,13 @@ dependencies = [
     "PyYAML>=6.0",
 ]
 
+[project.scripts]
+twinsight = "twinsight.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["twinsight*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
