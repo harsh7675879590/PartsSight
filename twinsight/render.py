@@ -55,13 +55,13 @@ def _draw_pill_badge(
     if draw_leader:
         cx = (x0 + x1) // 2
         cy = (y0 + y1) // 2
-        cv2.line(img, target_xy, (cx, cy), (15, 23, 42), 3, cv2.LINE_AA)
+        cv2.line(img, target_xy, (cx, cy), (17, 18, 20), 3, cv2.LINE_AA)
         cv2.line(img, target_xy, (cx, cy), color, 1, cv2.LINE_AA)
 
     roi = img[y0:y1, x0:x1]
     if roi.size > 0:
-        bg_fill = np.full_like(roi, (15, 23, 42))
-        cv2.addWeighted(bg_fill, 0.84, roi, 0.16, 0, dst=roi)
+        bg_fill = np.full_like(roi, (17, 18, 20))
+        cv2.addWeighted(bg_fill, 0.86, roi, 0.14, 0, dst=roi)
     cv2.rectangle(img, (x0, y0), (x1, y1), color, 2, cv2.LINE_AA)
     cv2.putText(
         img,
@@ -210,28 +210,31 @@ def render_report(
     panel2 = _overlay_masks(real_s, present_layers, alpha=0.25)
     panel3 = _overlay_masks(real_s, absent_layers, alpha=0.32)
 
-    fig, axes = plt.subplots(1, 3, figsize=(19.5, 7.0), dpi=140, facecolor="#0f172a")
+    fig, axes = plt.subplots(1, 3, figsize=(19.5, 6.9), dpi=140, facecolor="#141518")
     titles = [
-        "1. CAD Reference (All Verifiable Hardware)",
+        "1. CAD Reference (Verifiable Hardware)",
         "2. Real Photo — Present Hardware",
         "3. Real Photo — Absent & Edge Review",
     ]
     for ax, img, title in zip(axes, (panel1, panel2, panel3), titles):
         ax.imshow(img)
-        ax.set_title(title, fontsize=11.5, fontweight="bold", color="#f8fafc", pad=10)
-        ax.set_facecolor("#0f172a")
+        ax.set_title(title, fontsize=10.5, fontweight="semibold", color="#eceef2", pad=8, loc="left")
+        ax.set_facecolor("#0b0c0e")
         for spine in ax.spines.values():
-            spine.set_edgecolor("#334155")
-            spine.set_linewidth(1.2)
+            spine.set_edgecolor("#2a2d34")
+            spine.set_linewidth(1.0)
         ax.set_xticks([])
         ax.set_yticks([])
 
     s = report.summary
+    al = report.alignment or {}
+    iou_txt = f"IoU {al.get('silhouette_iou', 1.0):.3f}" if al else ""
     header = (
-        f"TwinSight Verification  |  {report.image}  |  "
-        f"Panel L*: {report.panel_lightness:.1f}"
+        f"TwinSight Inspection  ·  {report.image}  ·  "
+        f"Panel L* {report.panel_lightness:.1f}"
+        + (f"  ·  {iou_txt}" if iou_txt else "")
     )
-    fig.suptitle(header, fontsize=14, fontweight="bold", color="#f8fafc", y=0.97)
+    fig.suptitle(header, fontsize=13, fontweight="semibold", color="#f4f5f7", y=0.97)
 
     legend_handles = [
         mpatches.Patch(color=np.array(green) / 255.0, label=f"PRESENT ({s.get('PRESENT', 0)})"),
@@ -245,10 +248,10 @@ def render_report(
         bbox_to_anchor=(0.5, 0.92),
         ncol=4,
         frameon=True,
-        facecolor="#1e293b",
-        edgecolor="#334155",
-        labelcolor="#e2e8f0",
-        fontsize=9.5,
+        facecolor="#1d2024",
+        edgecolor="#2a2d34",
+        labelcolor="#d1d5db",
+        fontsize=9.0,
     )
 
     absent_line = textwrap.fill(
@@ -265,9 +268,10 @@ def render_report(
         f"{absent_line}\n{uncertain_line}",
         ha="center",
         va="bottom",
-        fontsize=9.2,
-        color="#e2e8f0",
-        bbox={"boxstyle": "round,pad=0.5", "facecolor": "#1e293b", "edgecolor": "#334155"},
+        fontsize=8.8,
+        color="#d1d5db",
+        family="monospace",
+        bbox={"boxstyle": "round,pad=0.45", "facecolor": "#1d2024", "edgecolor": "#2a2d34"},
     )
 
     plt.tight_layout(rect=(0.01, 0.10, 0.99, 0.87))

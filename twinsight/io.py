@@ -120,13 +120,17 @@ def load_sample(
     if not root.is_dir():
         raise FileNotFoundError(f"Sample directory not found: {root}")
 
+    root_resolved = root.resolve()
     real_path = root / real_filename
     cad_path = root / cad_filename
     mask_path = root / mask_filename
     json_path = root / json_filename
 
     for p in (real_path, cad_path, mask_path, json_path):
-        if not p.is_file():
+        resolved = p.resolve()
+        if not resolved.is_relative_to(root_resolved):
+            raise ValueError(f"Path escapes sample directory {root}: {p}")
+        if not resolved.is_file():
             raise FileNotFoundError(f"Required sample file not found: {p}")
 
     real_bgr = _read_bgr_uint8(real_path, "real")

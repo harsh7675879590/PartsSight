@@ -446,3 +446,13 @@ def test_report_metadata_and_atomic_nested_outputs(tmp_path: Path):
     assert meta["working_dimensions"]["scale"] == 0.5
     assert "opencv" in meta["software_versions"]
     assert "min_edge_alignment" in meta["config"]
+
+
+def test_path_traversal_and_directory_output_rejected(tmp_path: Path):
+    with pytest.raises(ValueError, match="escapes sample directory"):
+        load_sample(DATA_DIR / "TestCase2", "../BG_00.png")
+
+    dir_out = tmp_path / "existing_dir"
+    dir_out.mkdir()
+    assert cli_main(["--dashboard", str(DATA_DIR), "--out", str(dir_out)]) == 1
+    assert cli_main(["--dir", str(DATA_DIR), "--real", "BG_00.png", "--out", str(dir_out)]) == 1

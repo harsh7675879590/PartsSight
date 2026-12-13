@@ -90,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
             data_root = Path(args.dashboard)
             if not data_root.is_dir():
                 raise FileNotFoundError(f"Dashboard data root directory not found: {data_root}")
+            out_target = Path(args.out)
+            if out_target.exists() and out_target.is_dir():
+                raise ValueError(f"Output path must be a file, got directory: {out_target}")
             discovered = _discover_dashboard_cases(
                 data_root,
                 cad_filename=args.cad,
@@ -110,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 report, evidences = evaluate_sample(sample, cfg)
                 bundles.append(build_case_bundle(sample, report, evidences, cfg, label=label))
-            out_html = write_html_viewer(bundles, args.out, title="TwinSight Multi-Case Inspection Dashboard")
+            out_html = write_html_viewer(bundles, out_target, title="TwinSight Multi-Case Inspection Dashboard")
             print(f"Saved dashboard ({len(bundles)} cases): {out_html}")
             return 0
 
@@ -129,6 +132,8 @@ def main(argv: list[str] | None = None) -> int:
         _print_table(report)
 
         out_png = Path(args.out)
+        if out_png.exists() and out_png.is_dir():
+            raise ValueError(f"Output path must be a file, got directory: {out_png}")
         if not out_png.suffix:
             out_png = out_png.with_suffix(".png")
         out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -144,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
             out_html = write_html_viewer([bundle], out_png.with_suffix(".html"), title=f"TwinSight · {report.image}")
             print(f"Saved: {out_html}")
         return 0
-    except (FileNotFoundError, ValueError) as exc:
+    except (FileNotFoundError, ValueError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 
