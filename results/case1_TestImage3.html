@@ -782,11 +782,39 @@ function buildOverlaySvg(c) {
   return svg;
 }
 
-function attachPanHandlers(wrap) {
-  let dragging = false;
-  let moved = false;
-  let sx = 0, sy = 0, ox = 0, oy = 0;
+let activeDrag = null;
 
+window.addEventListener("pointermove", (e) => {
+  if (!activeDrag) return;
+  if (activeDrag.kind === "pan") {
+    const dx = e.clientX - activeDrag.sx;
+    const dy = e.clientY - activeDrag.sy;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) activeDrag.moved = true;
+    state.panX = activeDrag.ox + dx;
+    state.panY = activeDrag.oy + dy;
+    applyZoomPan();
+  } else if (activeDrag.kind === "split") {
+    const rect = activeDrag.inner.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const pct = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+    state.splitPct = pct;
+    document.getElementById("splitRange").value = String(pct);
+    document.getElementById("splitPct").textContent = String(pct);
+    activeDrag.clip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    activeDrag.divider.style.left = `${pct}%`;
+  }
+});
+
+window.addEventListener("pointerup", () => {
+  if (!activeDrag) return;
+  if (activeDrag.kind === "pan") {
+    activeDrag.wrap.classList.remove("panning");
+    if (activeDrag.moved) activeDrag.wrap.dataset.justPanned = "1";
+  }
+  activeDrag = null;
+});
+
+function attachPanHandlers(wrap) {
   wrap.addEventListener("wheel", (e) => {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.2 : 0.84;
@@ -796,33 +824,24 @@ function attachPanHandlers(wrap) {
   wrap.addEventListener("pointerdown", (e) => {
     if (state.zoom <= 1.01) return;
     if (e.target && e.target.closest(".split-divider")) return;
-    dragging = true;
-    moved = false;
-    sx = e.clientX;
-    sy = e.clientY;
-    ox = state.panX;
-    oy = state.panY;
     wrap.classList.add("panning");
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - sx;
-    const dy = e.clientY - sy;
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
-    state.panX = ox + dx;
-    state.panY = oy + dy;
-    applyZoomPan();
-  });
-
-  window.addEventListener("pointerup", () => {
-    if (!dragging) return;
-    dragging = false;
-    wrap.classList.remove("panning");
+    activeDrag = {
+      kind: "pan",
+      wrap,
+      sx: e.clientX,
+      sy: e.clientY,
+      ox: state.panX,
+      oy: state.panY,
+      moved: false,
+    };
   });
 
   wrap.addEventListener("click", () => {
-    if (!moved && state.selectedId !== null) {
+    if (wrap.dataset.justPanned === "1") {
+      delete wrap.dataset.justPanned;
+      return;
+    }
+    if (state.selectedId !== null) {
       state.selectedId = null;
       renderAll();
     }
@@ -917,23 +936,10 @@ function renderViewports() {
     divider.innerHTML = `<div class="split-knob">||</div>`;
     inner.appendChild(divider);
 
-    let splitDragging = false;
     divider.addEventListener("pointerdown", (e) => {
       e.stopPropagation();
-      splitDragging = true;
+      activeDrag = { kind: "split", inner, clip, divider };
     });
-    window.addEventListener("pointermove", (e) => {
-      if (!splitDragging) return;
-      const rect = inner.getBoundingClientRect();
-      if (rect.width <= 0) return;
-      const pct = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
-      state.splitPct = pct;
-      document.getElementById("splitRange").value = String(pct);
-      document.getElementById("splitPct").textContent = String(pct);
-      clip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-      divider.style.left = `${pct}%`;
-    });
-    window.addEventListener("pointerup", () => { splitDragging = false; });
 
     inner.appendChild(buildOverlaySvg(c));
     wrap.appendChild(inner);
@@ -950,6 +956,11 @@ function renderInspector() {
   let part = c.report.parts.find(p => p.id === focusId);
   if (!part) {
     part = c.report.parts.find(p => p.status === "ABSENT") || c.report.parts.find(p => p.status === "PRESENT") || c.report.parts[0];
+  }
+  if (!part) {
+    document.getElementById("inspTitle").textContent = "No parts in manifest";
+    document.getElementById("inspGauges").innerHTML = "";
+    return;
   }
   const sc = part.scores || {};
   const th = c.thresholds;
